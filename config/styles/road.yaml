@@ -1,0 +1,61 @@
+# Being on the way: riding and travelling.  Both keep the order in which things were filmed.
+styles:
+  motovlog:
+    label: "Motovlog"
+    genres: ["motovlogging"]
+    rhythm:
+      cold_open: [2, 2]
+      lead: [[4, 4], [4, 2, 2]]
+      lead_out: [2, 2]
+      body: [[4, 2, 2], [2, 2, 2, 2], [4, 4]]
+      closing: 8
+      min_shot_sec: 0.6
+      max_shot_sec: 4.5
+      order: as_shot
+      max_per_clip: 5  # a ride is often one long take
+    # The road itself is sped up on the way in; helmet cameras rarely have spare frames, so the
+    # moment is played in real time and not slowed.
+    ramp: {share: 0.6, approach: 2.2, hit: 0.9, leave: 1.3, ease_in_sec: 0.2, hold_sec: 0.4,
+           ease_out_sec: 0.3}
+    # A point-of-view lens has no subject to chase: stay wide, move little, let the road rush.
+    camera: {follow: 0.4, action_fill: 0.5, calm_fill: 0.46, max_zoom: 1.35, drift: 0.03,
+             beat_punch: 0.025, hit_punch: 0.05, hit_shake_px: 7, hero_punch: 0.14,
+             hero_shake_px: 24, shutter: 0.6}
+    joins:
+      share: 0.3
+      kinds: {whip: 0.6, push: 0.35, spin: 0.05}
+      sec: 0.14
+      into_hero: push
+      amount: 1.1
+    look: {look: moto_teal, match_strength: 0.6}
+    type: {title: wipe, captions: word_pop, end_card: sign_off}
+    sound: {density: 0.75, whoosh_db: -10, impact_db: -7, sub_db: -8, riser_beats: 4}
+
+  travel_montage:
+    label: "Travel montage"
+    genres: ["travel"]
+    rhythm:
+      cold_open: [2, 2]
+      lead: [[4, 4], [4, 2, 2]]
+      lead_out: [2, 2]
+      # Every third phrase is one long view: places need time, and it makes the quick ones quick.
+      body: [[4, 4], [2, 2, 4], [8]]
+      closing: 8
+      min_shot_sec: 0.8
+      max_shot_sec: 5.0
+      order: as_shot
+      max_per_clip: 2
+    ramp: {share: 0.35, approach: 1.7, hit: 0.5, leave: 1.0, ease_in_sec: 0.25, hold_sec: 0.5,
+           ease_out_sec: 0.35}
+    # The place matters as much as the person in it.
+    camera: {follow: 0.5, action_fill: 0.48, calm_fill: 0.4, max_zoom: 1.4, drift: 0.07,
+             hit_punch: 0.03, hit_shake_px: 0, hero_punch: 0.08, hero_shake_px: 5, shutter: 0.5}
+    joins:
+      share: 0.3
+      kinds: {whip: 0.65, push: 0.2, pull: 0.15}
+      sec: 0.18
+      into_hero: push
+    look: {look: travel_warm, match_strength: 0.55}
+    type: {title: track_in, captions: word_pop, end_card: sign_off}
+    sound: {density: 0.55, whoosh_db: -12, impact_db: -11, sub_db: -11, tick_db: -24,
+            riser_beats: 4, dip_db: -8}

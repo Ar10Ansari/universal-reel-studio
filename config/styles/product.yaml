@@ -1,0 +1,29 @@
+styles:
+  product_clean:
+    label: "Product and beauty"
+    genres: ["product_beauty"]
+    rhythm:
+      cold_open: [2, 2]
+      lead: [[4, 4], [4, 2, 2]]
+      lead_out: [2, 2]
+      body: [[4, 4], [2, 2, 4]]
+      closing: 8  # the product alone, long enough to be wanted
+      min_shot_sec: 0.8
+      max_shot_sec: 4.5
+      order: story
+      max_per_clip: 3
+    ramp: {share: 0.4, approach: 1.6, hit: 0.5, leave: 1.0, ease_in_sec: 0.25, hold_sec: 0.5,
+           ease_out_sec: 0.35}
+    # Things may fill the frame as people should not.  No shake: the hand that shows it is calm.
+    camera: {follow: 0.45, action_fill: 0.68, calm_fill: 0.7, max_zoom: 2.0, drift: 0.08,
+             hit_punch: 0.03, hit_shake_px: 0, hero_punch: 0.08, hero_shake_px: 0, shutter: 0.5}
+    joins:
+      share: 0.22
+      kinds: {push: 0.5, whip: 0.35, pull: 0.15}
+      sec: 0.2
+      into_hero: push
+      amount: 0.8
+    look: {look: clean_bright, match_strength: 0.9}  # the same red must be the same red
+    type: {title: track_in, captions: karaoke, end_card: sign_off}
+    sound: {density: 0.5, whoosh_db: -15, impact_db: -12, sub_db: -12, tick_db: -22,
+            riser_db: -17, riser_beats: 4, dip_db: -7}

@@ -1,0 +1,54 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+/dist/
+/build/
+
+# Workspace caches & models
+.cache/
+
+# Runtime & media outputs
+/processing/
+/output/
+/export/
+/raw footage/
+/references/
+/data/
+/logs/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Personal media (assets/sfx/*.wav stays tracked)
+/assets/user_music/
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.m4a
+
+# Generated at run time; holds your own clip names and paths
+/config/cuts/
+assets/sfx/designed_v*/

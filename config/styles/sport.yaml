@@ -1,0 +1,65 @@
+# Sport.  The first style that lists a genre is its default, so the punchy one stands first.
+styles:
+  sport_punchy:
+    label: "Punchy sport"
+    genres: ["sports"]
+    rhythm:
+      # Three hits in the first six beats (2.8 s at 128): the best is shown before it is explained.
+      cold_open: [2, 2, 2]
+      lead: [[4, 2, 2], [2, 2, 4]]
+      # The last bar before the drop: two quick beats, then a held breath, and the push into the
+      # hero has a shot long enough to start from.  Above 133 BPM a beat is shorter
+      # than min_shot_sec and the planner makes them two again.
+      lead_out: [1, 1, 2]
+      body: [[2, 2, 4], [2, 2, 2, 2], [4, 4]]
+      closing: 6
+      min_shot_sec: 0.45  # 14 frames: enough to read one movement, no more
+      max_shot_sec: 3.8
+      order: story
+      max_per_clip: 3
+    # The bat (or foot, or fist) rushes in at almost double speed and hangs on the contact for
+    # about one beat; back to real time before the cut so the next shot does not start sleepy.
+    ramp: {share: 0.7, approach: 1.9, hit: 0.5, leave: 1.0, ease_in_sec: 0.13, hold_sec: 0.4,
+           ease_out_sec: 0.2}
+    camera: {follow: 0.85, action_fill: 0.64, calm_fill: 0.6, max_zoom: 1.9, drift: 0.045,
+             hit_punch: 0.09, hit_shake_px: 9, hero_punch: 0.18, hero_shake_px: 22,
+             hero_flash: 0.3, shutter: 0.5}
+    joins:
+      share: 0.25  # about five moves in a 24-shot reel, one every six seconds
+      kinds: {whip: 0.55, push: 0.3, flash: 0.1, shake: 0.05}
+      sec: 0.15  # a third of a beat: over before the next hit
+      into_hero: push
+    look: {look: night_sport, match_strength: 0.8}
+    type: {title: slam, captions: word_pop, end_card: sign_off}
+    sound: {density: 0.7, whoosh_db: -11, impact_db: -6.5, sub_db: -8, riser_beats: 4,
+            lead_lift_db: 5, dip_db: -10, dip_beats: 1}
+
+  sport_cinematic:
+    label: "Cinematic sport and portrait"
+    genres: []  # chosen by name: the same footage as a portrait of the athlete
+    rhythm:
+      cold_open: [4]  # one image, held for a bar
+      lead: [[4, 4], [8]]
+      lead_out: [4]
+      body: [[4, 4], [8], [4, 4]]
+      closing: 8
+      min_shot_sec: 1.2
+      max_shot_sec: 5.0
+      order: story
+      max_per_clip: 2
+    # Nearly every contact is slow, with long eases: the weight of the movement is the subject.
+    # Quiet shots run at half speed too.
+    ramp: {share: 1.0, approach: 1.1, hit: 0.5, leave: 0.5, ease_in_sec: 0.3, hold_sec: 0.9,
+           ease_out_sec: 0.5, calm_speed: 0.5}
+    camera: {follow: 0.55, action_fill: 0.56, calm_fill: 0.64, max_zoom: 1.8, drift: 0.07,
+             hit_punch: 0, hit_shake_px: 0, hero_punch: 0.07, hero_shake_px: 7, shutter: 0.5}
+    joins:
+      share: 0.1
+      kinds: {push: 0.5, dip: 0.4, pull: 0.1}
+      sec: 0.24
+      into_hero: push
+      amount: 0.8
+    look: {look: film_moody, match_strength: 0.85, effects: [film_grain]}
+    type: {title: track_in, captions: karaoke, end_card: sign_off}
+    sound: {density: 0.35, whoosh_db: -17, impact_db: -9, sub_db: -8, tick_db: -26,
+            riser_db: -15, riser_beats: 8, dip_db: -12, dip_beats: 2}

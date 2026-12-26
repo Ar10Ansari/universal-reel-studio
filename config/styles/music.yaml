@@ -1,0 +1,32 @@
+styles:
+  music_video:
+    label: "Music video"
+    genres: []  # no footage genre means this: it is chosen by name
+    rhythm:
+      # Single beats are the point here.  min_shot_sec 0.4 allows them up to 150 BPM.
+      cold_open: [1, 1, 2]
+      lead: [[2, 2, 4], [4, 4]]
+      lead_out: [1, 1, 2]
+      body: [[2, 2, 2, 2], [1, 1, 2, 4], [4, 2, 2]]
+      closing: 4
+      min_shot_sec: 0.4
+      max_shot_sec: 3.5
+      order: energy  # the song tells the story, not the day
+      max_per_clip: 4
+    ramp: {share: 0.5, approach: 2.0, hit: 0.5, leave: 1.2, ease_in_sec: 0.12, hold_sec: 0.3,
+           ease_out_sec: 0.16}
+    # The only style that breathes with the beat; 4 % is felt, more would be seen.
+    camera: {follow: 0.7, action_fill: 0.6, calm_fill: 0.66, max_zoom: 1.9, drift: 0.05,
+             beat_punch: 0.04, hit_punch: 0.06, hit_shake_px: 6, hero_punch: 0.2,
+             hero_shake_px: 18, hero_flash: 0.5, shutter: 0.5}
+    joins:
+      share: 0.35
+      kinds: {whip: 0.3, push: 0.2, flash: 0.25, spin: 0.15, shake: 0.1}
+      sec: 0.13
+      into_hero: push  # the hero has its own flash on the drop, two beats later
+      amount: 1.1
+    look: {look: film_moody, match_strength: 0.6, effects: [film_grain]}
+    type: {title: outline_fill, captions: karaoke, end_card: sign_off}
+    # The song is the sound design: few effects, low, and only a short breath before the drop.
+    sound: {density: 0.35, whoosh_db: -17, impact_db: -10, sub_db: -11, tick_db: -28,
+            riser_db: -17, riser_beats: 4, lead_lift_db: 3, dip_db: -6, dip_beats: 0.5}

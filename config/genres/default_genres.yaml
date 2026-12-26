@@ -1,0 +1,213 @@
+# How a genre is chosen (engine/genre_detection/classifier.py), for anyone adding their own:
+# - keywords: single words. In the project name or a clip's file name one is enough; spoken,
+#   two different ones are needed, or one that keeps coming back.
+# - acoustic_cues / visual_cues: weights of sound labels and scene tags. Those nearly every clip
+#   carries (speech, music, ambient, silence, high_energy, high_motion, bright_outdoor,
+#   high_sharpness, low_light) raise a genre's score but never choose it.
+# - So a genre needs keywords, or a cue of its own (such as engine_sound, laughter, strike_hits,
+#   face_present, high_detail_graphic_or_slide) with a weight of at least 0.5.
+genres:
+  cinematic:
+    display_name: "Cinematic & Storytelling"
+    keywords: ["story", "journey", "chapter", "memory", "sunset", "dawn", "film", "cinema", "quiet"]
+    acoustic_cues:
+      music: 0.55
+      ambient: 0.30
+      speech: 0.15
+    visual_cues:
+      high_sharpness: 0.40
+      bright_outdoor: 0.30
+      low_light: 0.30
+    editing_preset:
+      style_preset: "cinematic_story"
+      avg_cut_sec: 3.4
+      preferred_transitions: ["cross_dissolve", "hard_cut"]
+      caption_style: "clean_subtle"
+      color_grade: "cinematic_warm"
+      hook_strategy: "atmospheric_visual_hook"
+      music_mood: "cinematic_ambient"
+      bpm_range: [75, 105]
+
+  motovlogging:
+    display_name: "Motovlogging & Automotive"
+    keywords: ["bike", "moto", "motorcycle", "helmet", "exhaust", "throttle", "rev", "ride", "car", "turbo", "twisties", "canyon", "track", "gear"]
+    acoustic_cues:
+      engine_sound: 0.65
+      high_energy: 0.25
+      speech: 0.10
+    visual_cues:
+      high_motion: 0.60
+      bright_outdoor: 0.40
+    editing_preset:
+      style_preset: "kinetic_adrenaline"
+      avg_cut_sec: 2.0
+      preferred_transitions: ["whip_pan", "zoom_punch", "hard_cut"]
+      caption_style: "bold_highlight"
+      color_grade: "vibrant_clean"
+      hook_strategy: "engine_rev_or_pov_action"
+      music_mood: "driving_synth_rock"
+      bpm_range: [118, 145]
+
+  travel:
+    display_name: "Travel & Adventure"
+    keywords: ["travel", "trip", "flight", "mountain", "beach", "trail", "hike", "explore", "city", "island", "view", "summit", "camp"]
+    acoustic_cues:
+      music: 0.40
+      ambient: 0.35
+      speech: 0.25
+    visual_cues:
+      bright_outdoor: 0.50
+      high_motion: 0.25
+      high_sharpness: 0.25
+    editing_preset:
+      style_preset: "travel_montage"
+      avg_cut_sec: 2.3
+      preferred_transitions: ["whip_pan", "cross_dissolve", "hard_cut"]
+      caption_style: "bold_highlight"
+      color_grade: "vibrant_clean"
+      hook_strategy: "reveal_panorama"
+      music_mood: "uplifting_indie"
+      bpm_range: [105, 128]
+
+  sports:
+    display_name: "Sports & Action"
+    keywords: ["goal", "score", "match", "sprint", "gym", "workout", "jump", "win", "rep", "training", "game", "race", "lap",
+      "cricket", "football", "soccer", "basketball", "tennis", "badminton", "volleyball",
+      "hockey", "baseball", "rugby", "golf", "boxing", "karate", "swimming", "gymnastics",
+      "batting", "bowling", "wicket", "innings", "tournament"]
+    acoustic_cues:
+      strike_hits: 0.60  # loud, sharp hits standing alone (bat, racket, ball): see strikes.py
+      high_energy: 0.55
+      speech: 0.25
+      ambient: 0.20
+    visual_cues:
+      high_motion: 0.70
+      bright_outdoor: 0.30
+    editing_preset:
+      style_preset: "high_tempo_action"
+      avg_cut_sec: 1.5
+      preferred_transitions: ["flash_cut", "zoom_punch", "whip_pan"]
+      caption_style: "kinetic_impact"
+      color_grade: "moody_contrast"
+      hook_strategy: "peak_action_first"
+      music_mood: "high_energy_trap_rock"
+      bpm_range: [128, 155]
+
+  vlog:
+    display_name: "Daily Vlogs & Lifestyle"
+    keywords: ["morning", "routine", "today", "coffee", "day", "vlog", "weekend", "work", "kitchen", "life", "friends"]
+    acoustic_cues:
+      speech: 0.60
+      ambient: 0.25
+      music: 0.15
+    visual_cues:
+      face_present: 0.60
+      bright_outdoor: 0.20
+      high_sharpness: 0.20
+    editing_preset:
+      style_preset: "conversational_flow"
+      avg_cut_sec: 2.6
+      preferred_transitions: ["hard_cut", "cross_dissolve"]
+      caption_style: "bold_highlight"
+      color_grade: "natural_balanced"
+      hook_strategy: "relatable_opening_line"
+      music_mood: "lofi_chill"
+      bpm_range: [85, 110]
+
+  educational:
+    display_name: "Educational & Informational"
+    keywords: ["explain", "tutorial", "step", "how", "why", "tip", "guide", "learn", "mistake", "fact", "diagram", "code", "lesson", "secret"]
+    acoustic_cues:
+      speech: 0.85
+      ambient: 0.15
+    visual_cues:
+      high_detail_graphic_or_slide: 0.55
+      face_present: 0.45
+    editing_preset:
+      style_preset: "clarity_explainer"
+      avg_cut_sec: 3.2
+      preferred_transitions: ["hard_cut", "zoom_punch"]
+      caption_style: "keyword_highlight"
+      color_grade: "natural_balanced"
+      hook_strategy: "curiosity_question_or_stat"
+      music_mood: "minimal_focus_pulse"
+      bpm_range: [90, 115]
+
+  comedy:
+    display_name: "Comedy & Entertainment"
+    keywords: ["funny", "joke", "prank", "meme", "laugh", "reaction", "wait", "plot", "unexpected", "bro", "sketch"]
+    acoustic_cues:
+      laughter: 0.55
+      speech: 0.35
+      high_energy: 0.10
+    visual_cues:
+      face_present: 0.70
+      high_motion: 0.30
+    editing_preset:
+      style_preset: "snappy_punchline"
+      avg_cut_sec: 1.8
+      preferred_transitions: ["hard_cut", "zoom_punch", "flash_cut"]
+      caption_style: "kinetic_impact"
+      color_grade: "natural_balanced"
+      hook_strategy: "setup_reaction_punch"
+      music_mood: "playful_upbeat"
+      bpm_range: [105, 130]
+
+  product_beauty:
+    display_name: "Fashion, Beauty & Product"
+    keywords: ["unboxing", "review", "outfit", "style", "skin", "glow", "makeup", "product", "feature", "battery", "design", "wear", "brand"]
+    acoustic_cues:
+      speech: 0.55
+      music: 0.45
+    visual_cues:
+      high_sharpness: 0.50
+      face_present: 0.30
+      bright_outdoor: 0.20
+    editing_preset:
+      style_preset: "editorial_showcase"
+      avg_cut_sec: 2.2
+      preferred_transitions: ["cross_dissolve", "whip_pan", "hard_cut"]
+      caption_style: "clean_subtle"
+      color_grade: "vibrant_clean"
+      hook_strategy: "hero_closeup_benefit"
+      music_mood: "sleek_electronic_pop"
+      bpm_range: [108, 126]
+
+  podcast_interview:
+    display_name: "Podcasts, Interviews & Events"
+    keywords: ["podcast", "interview", "guest", "host", "question", "opinion", "audience", "stage", "event", "panel", "talk", "episode"]
+    acoustic_cues:
+      speech: 0.90
+      laughter: 0.10
+    visual_cues:
+      face_present: 0.80
+      high_sharpness: 0.20
+    editing_preset:
+      style_preset: "speaker_insight"
+      avg_cut_sec: 3.8
+      preferred_transitions: ["hard_cut", "zoom_punch"]
+      caption_style: "bold_highlight"
+      color_grade: "natural_balanced"
+      hook_strategy: "provocative_quote"
+      music_mood: "subtle_underscore"
+      bpm_range: [80, 105]
+
+  mixed:
+    display_name: "Mixed & Universal"
+    keywords: []
+    acoustic_cues:
+      speech: 0.40
+      music: 0.30
+      high_energy: 0.30
+    visual_cues:
+      high_sharpness: 0.50
+      high_motion: 0.50
+    editing_preset:
+      style_preset: "balanced_universal"
+      avg_cut_sec: 2.5
+      preferred_transitions: ["hard_cut", "cross_dissolve", "zoom_punch"]
+      caption_style: "bold_highlight"
+      color_grade: "natural_balanced"
+      hook_strategy: "strongest_moment_first"
+      music_mood: "modern_versatile"
+      bpm_range: [100, 125]

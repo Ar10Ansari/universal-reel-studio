@@ -1,0 +1,10 @@
+# Default starting weights for candidate clip scoring.
+# These priors are explicitly configurable and calibrated over time from
+# manual review decisions stored in SQLite (creator_preferences).
+weights:
+  storytelling_potential: 0.22
+  visual_interest: 0.20
+  audio_quality: 0.16
+  emotional_impact: 0.16
+  hook_potential: 0.16
+  editing_suitability: 0.10

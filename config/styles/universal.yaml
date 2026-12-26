@@ -1,0 +1,40 @@
+# Edit styles: how a genre is cut, framed, joined, coloured, titled and scored.
+# Fields and limits: engine/creative_director/edit_style.py.  Lengths are BEATS at a middle tempo
+# (85-160 BPM); the planner doubles them above 160 and halves them below 85.  For orientation:
+#
+#   BPM        85     100    120    128    140    155
+#   1 beat   0.71 s  0.60   0.50   0.47   0.43   0.39
+#   2 beats  1.41 s  1.20   1.00   0.94   0.86   0.77   an action shot: seen, understood, gone
+#   4 beats  2.82 s  2.40   2.00   1.88   1.71   1.55   a shot with something to look at
+#   8 beats  5.65 s  4.80   4.00   3.75   3.43   3.10   a rest, or a shot that develops
+#
+# A phrase must be whole bars (its beats add up to a multiple of 4), so that the first cut of every
+# phrase falls on a downbeat.  Speeds: 60 fps footage has real frames down to 0.5; quiet shots stay
+# at exactly 1.0 or 0.5, because anything in between makes even movement stutter.
+styles:
+  universal:
+    label: "Universal"
+    genres: ["mixed"]
+    # Middle of the road on purpose: this style meets footage nobody could name.
+    rhythm:
+      cold_open: [2]
+      lead: [[4, 4], [4, 2, 2]]
+      lead_out: [2, 2]
+      body: [[2, 2, 4], [4, 4]]
+      closing: 8
+      min_shot_sec: 0.6
+      max_shot_sec: 4.5
+      order: story
+      max_per_clip: 3
+    ramp: {share: 0.4, approach: 1.4, hit: 0.5, leave: 1.0, ease_in_sec: 0.18, hold_sec: 0.35,
+           ease_out_sec: 0.28}
+    camera: {follow: 0.7, action_fill: 0.58, calm_fill: 0.52, max_zoom: 1.6, drift: 0.05,
+             hit_punch: 0.06, hit_shake_px: 5, hero_punch: 0.12, hero_shake_px: 12, shutter: 0.5}
+    joins:
+      share: 0.18
+      kinds: {whip: 0.5, push: 0.4, pull: 0.1}
+      sec: 0.17
+      into_hero: push
+    look: {look: clean, match_strength: 0.7}
+    type: {title: rise, captions: word_pop, end_card: sign_off}
+    sound: {density: 0.5, whoosh_db: -13, impact_db: -9, sub_db: -11, riser_beats: 4}

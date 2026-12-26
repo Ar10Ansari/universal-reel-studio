@@ -1,0 +1,1 @@
+export { TrendsAndPrefsPanel } from "./TrendsAndPrefsPanel";

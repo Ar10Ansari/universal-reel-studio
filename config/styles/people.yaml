@@ -1,0 +1,82 @@
+# People talking and living.  The words lead; the edit stays out of the way.
+styles:
+  vlog:
+    label: "Vlog"
+    genres: ["vlog"]
+    rhythm:
+      cold_open: [4]
+      lead: [[4, 4], [8]]
+      lead_out: [4]
+      body: [[4, 4], [4, 2, 2], [8]]
+      closing: 8
+      min_shot_sec: 1.0
+      max_shot_sec: 5.0
+      order: as_shot
+      max_per_clip: 4
+    ramp: {share: 0.15, approach: 1.5, hit: 0.8, leave: 1.0}
+    camera: {follow: 0.6, action_fill: 0.55, calm_fill: 0.56, max_zoom: 1.4, drift: 0.035,
+             hit_punch: 0.03, hit_shake_px: 0, hero_punch: 0.06, hero_shake_px: 0, shutter: 0.4}
+    joins:
+      share: 0.1
+      kinds: {push: 0.6, whip: 0.4}
+      sec: 0.17
+      into_hero: null  # an everyday high point is cut to, not announced
+      amount: 0.8
+    look: {look: clean, match_strength: 0.6}
+    type: {title: rise, captions: word_pop, end_card: sign_off}
+    sound: {density: 0.4, whoosh_db: -16, impact_db: -14, sub_db: -16, tick_db: -22,
+            riser_beats: 2, lead_lift_db: 2, dip_db: -5, dip_beats: 0.5}
+
+  comedy_snap:
+    label: "Comedy"
+    genres: ["comedy"]
+    rhythm:
+      cold_open: []  # a joke shown first is a joke spoiled
+      lead: [[4, 4], [8]]
+      lead_out: [4]  # the set-up gets its time ...
+      body: [[2, 2, 4], [4, 4]]  # ... and what follows the punchline comes quickly
+      closing: 4  # out on the laugh
+      min_shot_sec: 0.7
+      max_shot_sec: 5.0
+      order: as_shot
+      max_per_clip: 5
+    # Comic timing lives in real time: a slowed punchline is late.
+    ramp: {share: 0.0, approach: 1.0, hit: 1.0, leave: 1.0}
+    # One hard snap zoom on the punchline and next to nothing anywhere else.
+    camera: {follow: 0.5, action_fill: 0.55, calm_fill: 0.55, max_zoom: 1.5, drift: 0.03,
+             hit_punch: 0.05, hit_shake_px: 4, hero_punch: 0.3, hero_shake_px: 10, shutter: 0.4}
+    joins:
+      share: 0.08
+      kinds: {push: 0.5, shake: 0.5}
+      sec: 0.12
+      into_hero: null
+    look: {look: clean_bright, match_strength: 0.6}
+    type: {title: slam, captions: word_pop, end_card: sign_off}
+    sound: {density: 0.6, whoosh_db: -13, impact_db: -8, sub_db: -14, tick_db: -18,
+            riser_beats: 0, lead_lift_db: 0, dip_db: -14, dip_beats: 1}
+
+  talk_clean:
+    label: "Explainer and interview"
+    genres: ["educational", "podcast_interview"]
+    rhythm:
+      cold_open: []
+      lead: [[8], [8]]
+      lead_out: [8]
+      body: [[8], [4, 4], [8]]
+      closing: 8
+      min_shot_sec: 1.5  # a face needs a second before a sentence can start
+      max_shot_sec: 5.8
+      order: as_shot
+      max_per_clip: 8  # one camera on one speaker is normal
+    ramp: {share: 0.0, approach: 1.0, hit: 1.0, leave: 1.0}
+    # A change of size at the cut is the whole camera work; nothing punches, nothing shakes.
+    camera: {follow: 0.3, action_fill: 0.62, calm_fill: 0.62, max_zoom: 1.3, drift: 0.025,
+             hit_punch: 0, hit_shake_px: 0, hero_punch: 0, hero_shake_px: 0, shutter: 0}
+    joins:
+      share: 0
+      kinds: {push: 1.0}
+      into_hero: null
+    look: {look: clean_bright, match_strength: 0.8}
+    type: {title: type_on, captions: karaoke, end_card: sign_off}
+    sound: {density: 0.2, whoosh_db: -20, impact_db: -20, sub_db: -30, tick_db: -24,
+            riser_beats: 0, lead_lift_db: 0, dip_db: 0, dip_beats: 0}

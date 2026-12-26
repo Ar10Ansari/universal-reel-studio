@@ -1,0 +1,83 @@
+[project]
+name = "universal-reel-studio"
+version = "0.1.0"
+description = "Local-first Universal AI Reel Studio for Instagram Reels and YouTube Shorts"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "faster-whisper>=1.1.0,<2.0.0",
+    "google-genai>=1.0.0,<2.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "opencv-python>=4.10.0,<5.0.0",
+    "opencv-python-headless>=4.10.0,<5.0.0",
+    "pillow>=10.4.0,<12.0.0",
+    "psutil>=6.0.0,<8.0.0",
+    "pydantic>=2.8.0,<3.0.0",
+    "pydantic-settings>=2.4.0,<3.0.0",
+    "pyyaml>=6.0.1,<7.0.0",
+    "rich>=13.7.0,<15.0.0",
+    "scenedetect>=0.6.4,<1.0.0",
+    "scipy>=1.13.0,<2.0.0",
+    "typer>=0.12.0,<1.0.0",
+    "uvicorn[standard]>=0.30.0,<1.0.0",
+    "yt-dlp>=2025.1.0,<2027.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0,<1.0.0",
+    "mypy>=1.11.0,<2.0.0",
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "ruff>=0.6.0,<1.0.0",
+    "types-PyYAML>=6.0.12.0",
+]
+
+[project.scripts]
+reel-studio = "app.cli.main:app"
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+# scenedetect asks for "opencv-python", and OpenCV 5 has no face detector (faces were silently off).
+# Both OpenCV packages share the cv2 folder, so plain pip is held to 4.x for both (the line above).
+# uv drops opencv-python altogether and keeps only the headless package (below).
+[tool.uv]
+override-dependencies = ["opencv-python ; sys_platform == 'never'"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "engine*"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["app", "engine", "tests"]
+exclude = [".cache", ".venv", "processing", "output", "data", "logs", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "engine", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S108"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+files = ["app", "engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "integration: integration tests executing real FFmpeg/OpenCV pipelines",
+    "slow: tests involving Whisper model execution or longer encodes",
+]
